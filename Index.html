@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Om Namah Shivaya Jap Tracker</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f5f1e6;
+    color: #243629;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+}
+
+header {
+    background: #173c2b;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    border-radius: 20px;
+}
+
+header h1 {
+    margin: 10px 0;
+}
+
+header p {
+    color: #e7dfc9;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-top: 18px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px #00000012;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.stat {
+    background: #f1f5ee;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.stat h2 {
+    color: #246443;
+    margin: 5px 0;
+}
+
+.stat p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.progress {
+    height: 14px;
+    background: #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #246443;
+}
+
+button, select {
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 4px;
+}
+
+.primary {
+    background: #246443;
+    color: white;
+}
+
+.secondary {
+    background: #e8eee6;
+    color: #173c2b;
+}
+
+.danger {
+    background: #ffe8e5;
+    color: #a32d20;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 7px;
+    margin-top: 15px;
+}
+
+.mala {
+    background: #edf1e9;
+    color: #173c2b;
+    padding: 10px 2px;
+}
+
+.mala.done {
+    background: #246443;
+    color: white;
+}
+
+.small {
+    color: #68766d;
+    font-size: 13px;
+}
+
+.history-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+@media (min-width: 550px) {
+    .stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .grid {
+        grid-template-columns: repeat(9, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>🔱 Om Namah Shivaya 🔱</h1>
+    <h3>My 1 Lakh Jap Sankalp</h3>
+    <p>108 chants = 1 Mala</p>
+    <p>Target: 1,00,000 Chants</p>
+</header>
+
+<div class="card">
+
+    <div class="stats">
+
+        <div class="stat">
+            <h2 id="completed">0</h2>
+            <p>Malas Completed</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="remaining">926</h2>
+            <p>Malas Remaining</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="chants">0</h2>
+            <p>Total Chants</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="percentage">0%</h2>
+            <p>Progress</p>
+        </div>
+
+    </div>
+
+    <h3>Overall Progress</h3>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <p class="small" id="progressText">0 / 926 Malas</p>
+
+</div>
+
+<div class="card">
+
+    <h3>Record Your Jap</h3>
+
+    <button class="primary" onclick="addMala()">
+        + Complete 1 Mala
+    </button>
+
+    <button class="secondary" onclick="undoMala()">
+        Undo 1 Mala
+    </button>
+
+    <br><br>
+
+    <label>Daily Target:</label>
+
+    <select id="dailyGoal" onchange="updateDays()">
+        <option value="1">1 Mala</option>
+        <option value="2">2 Malas</option>
+        <option value="3">3 Malas</option>
+        <option value="5" selected>5 Malas</option>
+        <option value="10">10 Malas</option>
+        <option value="15">15 Malas</option>
+        <option value="20">20 Malas</option>
+    </select>
+
+    <p id="daysLeft" class="small"></p>
+
+</div>
+
+<div class="card">
+
+    <h3>926 Mala Checklist</h3>
+
+    <p class="small">
+        Tap any mala number after completing it.
+        Tap again to unmark it.
+    </p>
+
+    <div class="grid" id="malaGrid"></div>
+
+</div>
+
+<div class="card">
+
+    <h3>Daily History</h3>
+
+    <div id="history">
+        No activity yet.
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h3>Manage Your Tracker</h3>
+
+    <button class="secondary" onclick="exportBackup()">
+        Export Backup
+    </button>
+
+    <button class="danger" onclick="resetTracker()">
+        Reset Tracker
+    </button>
+
+</div>
+
+<p style="text-align:center; margin-top:25px;">
+    🙏 Har Har Mahadev 🙏
+</p>
+
+</div>
+
+<script>
+
+const TOTAL_MALAS = 926;
+const CHANTS_PER_MALA = 108;
+
+let completedMalas = JSON.parse(
+    localStorage.getItem("completedMalas") || "[]"
+);
+
+let history = JSON.parse(
+    localStorage.getItem("history") || "{}"
+);
+
+function saveData() {
+    localStorage.setItem(
+        "completedMalas",
+        JSON.stringify(completedMalas)
+    );
+
+    localStorage.setItem(
+        "history",
+        JSON.stringify(history)
+    );
+}
+
+function getToday() {
+    return new Date().toLocaleDateString("en-CA");
+}
+
+function addMala() {
+
+    let next = 0;
+
+    while (
+        completedMalas.includes(next + 1) &&
+        next < TOTAL_MALAS
+    ) {
+        next++;
+    }
+
+    if (next >= TOTAL_MALAS) {
+        alert("Congratulations! Your target is complete!");
+        return;
+    }
+
+    completedMalas.push(next + 1);
+    completedMalas.sort((a, b) => a - b);
+
+    let date = getToday();
+
+    history[date] = (history[date] || 0) + 1;
+
+    saveData();
+    updateTracker();
+}
+
+function undoMala() {
+
+    if (completedMalas.length === 0) {
+        alert("No completed mala to undo.");
+        return;
+    }
+
+    let last = completedMalas.pop();
+    let date = getToday();
+
+    if (history[date]) {
+        history[date]--;
+
+        if (history[date] <= 0) {
+            delete history[date];
+        }
+    }
+
+    saveData();
+    updateTracker();
+}
+
+function toggleMala(number) {
+
+    if (completedMalas.includes(number)) {
+
+        completedMalas = completedMalas.filter(
+            n => n !== number
+        );
+
+    } else {
+
+        completedMalas.push(number);
+    }
+
+    completedMalas.sort((a, b) => a - b);
+
+    saveData();
+    updateTracker();
+}
+
+function updateTracker() {
+
+    let completed = completedMalas.length;
+
+    let remaining = TOTAL_MALAS - completed;
+
+    let totalChants = completed * CHANTS_PER_MALA;
+
+    let percentage = (
+        completed / TOTAL_MALAS
+    ) * 100;
+
+    document.getElementById("completed").innerText =
+        completed;
+
+    document.getElementById("remaining").innerText =
+        remaining;
+
+    document.getElementById("chants").innerText =
+        totalChants.toLocaleString("en-IN");
+
+    document.getElementById("percentage").innerText =
+        percentage.toFixed(1) + "%";
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+    document.getElementById("progressText").innerText =
+        completed + " / " + TOTAL_MALAS + " Malas";
+
+    createGrid();
+    updateHistory();
+    updateDays();
+}
+
+function createGrid() {
+
+    let grid = document.getElementById("malaGrid");
+
+    grid.innerHTML = "";
+
+    for (let i = 1; i <= TOTAL_MALAS; i++) {
+
+        let button = document.createElement("button");
+
+        button.innerText = completedMalas.includes(i)
+            ? "✓ " + i
+            : i;
+
+        button.className = "mala";
+
+        if (completedMalas.includes(i)) {
+            button.classList.add("done");
+        }
+
+        button.onclick = function() {
+            toggleMala(i);
+        };
+
+        grid.appendChild(button);
+    }
+}
+
+function updateDays() {
+
+    let goal = Number(
+        document.getElementById("dailyGoal").value
+    );
+
+    let remaining = TOTAL_MALAS - completedMalas.length;
+
+    let days = Math.ceil(remaining / goal);
+
+    document.getElementById("daysLeft").innerText =
+        "Approximately " + days +
+        " days remaining at this pace.";
+}
+
+function updateHistory() {
+
+    let container = document.getElementById("history");
+
+    container.innerHTML = "";
+
+    let dates = Object.keys(history).sort().reverse();
+
+    if (dates.length === 0) {
+        container.innerText = "No activity yet.";
+        return;
+    }
+
+    dates.forEach(date => {
+
+        let item = document.createElement("div");
+
+        item.className = "history-item";
+
+        item.innerText =
+            date + " — " + history[date] + " Malas";
+
+        container.appendChild(item);
+
+    });
+}
+
+function exportBackup() {
+
+    let data = {
+        completedMalas: completedMalas,
+        history: history
+    };
+
+    let file = new Blob(
+        [JSON.stringify(data, null, 2)],
+        {type: "application/json"}
+    );
+
+    let link = document.createElement("a");
+
+    link.href = URL.createObjectURL(file);
+    link.download = "Jap-Tracker-Backup.json";
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+
+function resetTracker() {
+
+    if (confirm("Are you sure you want to reset all progress?")) {
+
+        completedMalas = [];
+        history = {};
+
+        saveData();
+        updateTracker();
+    }
+}
+
+updateTracker();
+
+</script>
+
+</body>
+</html>
